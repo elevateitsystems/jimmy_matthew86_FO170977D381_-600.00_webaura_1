@@ -4,8 +4,6 @@ node_modules/
 out/
 build/
 dist/
-.env
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -15,8 +13,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *.tsbuildinfo
-.vscode/
 .idea/
 *.swp
 .DS_Store
 Thumbs.db
+config.bat
