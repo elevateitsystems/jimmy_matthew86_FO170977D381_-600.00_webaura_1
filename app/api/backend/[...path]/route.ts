@@ -32,6 +32,13 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
     if (origin && origin !== publicOrigin) return NextResponse.json({ message: 'Request origin is not allowed.' }, { status: 403 });
   }
   if (path === 'auth/logout') {
+    const sessionToken = request.cookies.get(SESSION_COOKIE)?.value;
+    if (sessionToken) {
+      const backend = (process.env.API_BASE_URL || 'http://localhost:4003/api').replace(/\/$/, '');
+      try {
+        await fetch(`${backend}/auth/logout`, { method: 'POST', headers: { Authorization: `Bearer ${sessionToken}` }, cache: 'no-store', signal: AbortSignal.timeout(5_000) });
+      } catch { console.error('Backend logout failed'); }
+    }
     const response = NextResponse.json({ ok: true });
     response.cookies.set(SESSION_COOKIE, '', { path: '/', maxAge: 0, httpOnly: true, sameSite: 'lax' });
     return response;
